@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("minhaapi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+677183b627816cbba044be436f335eadb4b94f08")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9753ce8ead7d48b2c134445b4efd3660e3e2ecfe")]
 [assembly: System.Reflection.AssemblyProductAttribute("minhaapi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("minhaapi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
