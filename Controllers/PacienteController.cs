@@ -60,6 +60,7 @@ public class PacienteController : ControllerBase
         {
             await _service.Deletar(id);
             return Ok("Registro apagado com sucesso!");
+            // return Ok(new {mensagem = "Registro apagado com sucesso!"});
         }
         catch (Exception ex)
         {
