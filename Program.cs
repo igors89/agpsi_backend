@@ -23,8 +23,8 @@ public class Program
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
 
-        // var connectionString = builder.Configuration.GetConnectionString("padrao");
-        var connectionString = builder.Configuration.GetConnectionString("HomeConn");
+        var connectionString = builder.Configuration.GetConnectionString("padrao");
+        // var connectionString = builder.Configuration.GetConnectionString("HomeConn");
         builder.Services.AddDbContext<AppDbContext>(opts => opts.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
 
         builder.Services.AddScoped<IUserRepository, UserRepository>();

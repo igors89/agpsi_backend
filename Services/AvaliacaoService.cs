@@ -36,6 +36,8 @@ public class AvaliacaoService : IAvaliacaoService
         avaliacao.Nome = avaliacaoDTO.Nome;
         avaliacao.Nota = avaliacaoDTO.Nota;
         avaliacao.Review = avaliacaoDTO.Review;
+
+        await _repository.Update(avaliacao);
     }
 
     public async Task Deletar(int id)
