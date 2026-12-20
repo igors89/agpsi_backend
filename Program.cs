@@ -82,7 +82,7 @@ public class Program
 
         builder.Services.AddCors(opts => opts.AddPolicy("PermitirAngular", policy =>
         {
-            policy.WithOrigins("http://localhost:4200")
+            policy.WithOrigins("https://minhaapi-iw5f.onrender.com")
                 .AllowAnyHeader()
                 .AllowAnyMethod();
         }));
