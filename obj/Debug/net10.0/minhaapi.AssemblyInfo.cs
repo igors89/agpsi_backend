@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("f46bd100-873a-48b0-b54a-878eda848d4f")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("minhaapi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a1c63f3a7a7892a707a4e49f8828e85c85bb3954")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+43fb09e555a08bd65c9f6c3b5e87de78d237ff84")]
 [assembly: System.Reflection.AssemblyProductAttribute("minhaapi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("minhaapi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

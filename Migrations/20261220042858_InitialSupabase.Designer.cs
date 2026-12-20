@@ -11,7 +11,7 @@ using minhaapi.Data;
 namespace minhaapi.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261220025051_InitialSupabase")]
+    [Migration("20261220042858_InitialSupabase")]
     partial class InitialSupabase
     {
         /// <inheritdoc />
