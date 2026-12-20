@@ -82,7 +82,7 @@ public class Program
 
         builder.Services.AddCors(opts => opts.AddPolicy("PermitirAngular", policy =>
         {
-            policy.WithOrigins("https://ford-enter-sprint-final.vercel.app/")
+            policy.WithOrigins("https://ford-enter-sprint-final.vercel.app")
                 .AllowAnyHeader()
                 .AllowAnyMethod();
         }));
