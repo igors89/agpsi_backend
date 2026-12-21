@@ -36,7 +36,6 @@ public class PacienteService : IPacienteService
         paciente.Nome = pacienteDTO.Nome;
         paciente.Contato = pacienteDTO.Contato;
         paciente.DataInicio = pacienteDTO.DataInicio;
-        paciente.Agendamentos = pacienteDTO.Agendamentos;
 
         await _repository.Update(paciente);
     }
