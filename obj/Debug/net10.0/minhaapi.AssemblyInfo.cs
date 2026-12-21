@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("minhaapi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+55461000654dadb09dd89a26f2474e482fe64c4e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5379552f0ca88dc1533562a57f8adceb823d5ed7")]
 [assembly: System.Reflection.AssemblyProductAttribute("minhaapi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("minhaapi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
