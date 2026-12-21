@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("agpsi_backend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7375290fbc33930246050df15a08ff32c3be2f86")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+26456017a34ad23a3800755f369d0eede93e896b")]
 [assembly: System.Reflection.AssemblyProductAttribute("agpsi_backend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("agpsi_backend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
