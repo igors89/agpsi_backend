@@ -1,4 +1,5 @@
-﻿using minhaapi.DTOs;
+﻿using System.Data;
+using minhaapi.DTOs;
 using minhaapi.Models;
 using minhaapi.Repositories;
 
@@ -42,9 +43,11 @@ public class PacienteService : IPacienteService
 
     public async Task Deletar(int id)
     {
-        var paciente = await _repository.Buscar(id);
-        if (paciente == null)
-            throw new Exception("Paciente não existe!");
+        var paciente = await _repository.Buscar(id)
+            ?? throw new KeyNotFoundException("Paciente não encontrado.");
+
+        if (await _repository.TemAgendamentos(id))
+            throw new ConstraintException("Não é possível excluir um paciente que possui agendamentos.");
         
         await _repository.Delete(paciente);
     }

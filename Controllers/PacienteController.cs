@@ -1,3 +1,4 @@
+using System.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using minhaapi.DTOs;
@@ -60,11 +61,14 @@ public class PacienteController : ControllerBase
         {
             await _service.Deletar(id);
             return Ok("Registro apagado com sucesso!");
-            // return Ok(new {mensagem = "Registro apagado com sucesso!"});
         }
-        catch (Exception ex)
+        catch (KeyNotFoundException ex)
         {
-            return BadRequest(ex.Message);
+            return NotFound(new { mensagem = ex.Message });
+        }
+        catch (ConstraintException ex)
+        {
+            return Conflict(new { mensagem = ex.Message });
         }
     }
 }

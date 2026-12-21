@@ -8,5 +8,6 @@ public interface IPacienteRepository
   Task Adicionar(Paciente paciente);
   Task<Paciente?> Buscar(int id);
   Task Update(Paciente paciente);
+  Task<bool> TemAgendamentos(int id);
   Task Delete(Paciente paciente);
 }

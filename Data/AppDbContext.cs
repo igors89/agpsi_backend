@@ -14,4 +14,23 @@ public class AppDbContext : DbContext
     public DbSet<Agendamento> Agendamentos { get; set; }
     public DbSet<Sessao> Sessoes { get; set; }
 
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<Agendamento>()
+            .HasOne(a => a.Paciente)
+            .WithMany(p => p.Agendamentos)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Sessao>()
+            .HasOne(s => s.Agendamento)
+            .WithOne(a => a.Sessao)
+            .HasForeignKey<Sessao>(s => s.AgendamentoId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Agendamento>()
+            .ToTable(t => t.HasCheckConstraint("CK_Agendamentos_Status",
+                "\"Status\" IN ('agendado', 'realizado', 'cancelado')"));
+    }
 }

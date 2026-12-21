@@ -36,6 +36,12 @@ public class Program
         builder.Services.AddScoped<IAvaliacaoRepository, AvaliacaoRepository>();
         builder.Services.AddScoped<IAvaliacaoService, AvaliacaoService>();
 
+        builder.Services.AddScoped<IAgendamentoRepository, AgendamentoRepository>();
+        builder.Services.AddScoped<IAgendamentoService, AgendamentoService>();
+
+        builder.Services.AddScoped<ISessaoRepository, SessaoRepository>();
+        builder.Services.AddScoped<ISessaoService, SessaoService>();
+
         var key = Encoding.ASCII.GetBytes(builder.Configuration["Jwt:Key"]);
 
         builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

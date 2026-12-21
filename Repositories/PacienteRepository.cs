@@ -16,7 +16,7 @@ public class PacienteRepository : IPacienteRepository
     public async Task<IEnumerable<Paciente>> Listar()
     { 
         return await _context.Pacientes
-        .Include(I => I.Agendamentos)
+            .AsNoTracking()
         .ToListAsync();
     }
     
@@ -33,6 +33,9 @@ public class PacienteRepository : IPacienteRepository
         _context.Pacientes.Update(paciente);
         await _context.SaveChangesAsync();
     }
+
+    public Task<bool> TemAgendamentos(int id) =>
+        _context.Agendamentos.AnyAsync(a => a.PacienteId == id);
 
     public async Task Delete(Paciente paciente)
     {

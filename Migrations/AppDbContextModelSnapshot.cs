@@ -50,7 +50,10 @@ namespace minhaapi.Migrations
 
                     b.HasIndex("PacienteId");
 
-                    b.ToTable("Agendamentos");
+                    b.ToTable("Agendamentos", t =>
+                        {
+                            t.HasCheckConstraint("CK_Agendamentos_Status", "\"Status\" IN ('agendado', 'realizado', 'cancelado')");
+                        });
                 });
 
             modelBuilder.Entity("minhaapi.Models.Avaliacao", b =>
@@ -117,7 +120,8 @@ namespace minhaapi.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AgendamentoId");
+                    b.HasIndex("AgendamentoId")
+                        .IsUnique();
 
                     b.ToTable("Sessoes");
                 });
@@ -152,7 +156,7 @@ namespace minhaapi.Migrations
                     b.HasOne("minhaapi.Models.Paciente", "Paciente")
                         .WithMany("Agendamentos")
                         .HasForeignKey("PacienteId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Paciente");
@@ -161,12 +165,17 @@ namespace minhaapi.Migrations
             modelBuilder.Entity("minhaapi.Models.Sessao", b =>
                 {
                     b.HasOne("minhaapi.Models.Agendamento", "Agendamento")
-                        .WithMany()
-                        .HasForeignKey("AgendamentoId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .WithOne("Sessao")
+                        .HasForeignKey("minhaapi.Models.Sessao", "AgendamentoId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Agendamento");
+                });
+
+            modelBuilder.Entity("minhaapi.Models.Agendamento", b =>
+                {
+                    b.Navigation("Sessao");
                 });
 
             modelBuilder.Entity("minhaapi.Models.Paciente", b =>
