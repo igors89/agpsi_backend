@@ -11,5 +11,7 @@ public class AppDbContext : DbContext
     public DbSet<User> Users { get; set; }
     public DbSet<Avaliacao> Avaliacoes { get; set; }
     public DbSet<Paciente> Pacientes { get; set; }
+    public DbSet<Agendamento> Agendamentos { get; set; }
+    public DbSet<Sessao> Sessoes { get; set; }
 
 }

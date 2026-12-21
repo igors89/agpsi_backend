@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using minhaapi.Models;
 
 namespace minhaapi.DTOs;
 
@@ -12,4 +13,7 @@ public class PacienteDTO
     public long Contato { get; set; }
     [Required(ErrorMessage = "A data de início é obrigatória.")]
     public long DataInicio { get; set; }
+    [Required(ErrorMessage = "A lista de agendamentos é obrigatória.")]
+    public ICollection<Agendamento>? Agendamentos { get; set; }
+        = new List<Agendamento>();
 }

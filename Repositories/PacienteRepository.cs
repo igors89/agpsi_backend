@@ -13,7 +13,12 @@ public class PacienteRepository : IPacienteRepository
       _context = context;
     }
 
-    public async Task<IEnumerable<Paciente>> Listar() => await _context.Pacientes.ToListAsync();
+    public async Task<IEnumerable<Paciente>> Listar()
+    { 
+        return await _context.Pacientes
+        .Include(I => I.Agendamentos)
+        .ToListAsync();
+    }
     
     public async Task<Paciente?> Buscar(int id) => await _context.Pacientes.FindAsync(id);
 
