@@ -13,18 +13,24 @@ public class AgendamentoController : ControllerBase
 {
     private readonly IAgendamentoService _service;
 
-    public AgendamentoController(IAgendamentoService service)
+    private readonly IGoogleAgendaService _google;
+
+    public AgendamentoController(IAgendamentoService service, IGoogleAgendaService google)
     {
         _service = service;
+        _google = google;
     }
 
     [HttpGet]
-    public async Task<IActionResult> Get([FromQuery] int? pacienteId)
+    public async Task<IActionResult> Get([FromQuery] int? pacienteId, [FromQuery] DateOnly? mes)
     {
         try
         {
-            var agendamentos = await _service.Listar(pacienteId);
-            return Ok(new { agendamentos });
+            if (mes.HasValue && (mes.Value.Year < 2 || mes.Value.Year > 9998))
+                return BadRequest(new { mensagem = "Mês inválido." });
+
+            var agendamentos = await _service.Listar(pacienteId, mes: mes);
+            return Ok(new { agendamentos, googleConfigurado = _google.Configurado });
         }
         catch (KeyNotFoundException ex)
         {
@@ -93,6 +99,18 @@ public class AgendamentoController : ControllerBase
         {
             return Conflict(new { mensagem = ex.Message });
         }
+    }
+
+    [HttpPost("{id:int}/sincronizar")]
+    public async Task<IActionResult> Sincronizar(int id)
+    {
+        if (!_google.Configurado)
+            return StatusCode(503, new { mensagem = "O Google Agenda ainda não foi configurado." });
+
+        if (!await _service.Sincronizar(id))
+            return StatusCode(503, new { mensagem = "Não foi possível sincronizar. Confira a integração e tente novamente." });
+
+        return Ok(new { mensagem = "Google Agenda atualizado." });
     }
 
     [HttpDelete("{id:int}")]

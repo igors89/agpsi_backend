@@ -36,6 +36,10 @@ public class Program
         builder.Services.AddScoped<IAvaliacaoRepository, AvaliacaoRepository>();
         builder.Services.AddScoped<IAvaliacaoService, AvaliacaoService>();
 
+        builder.Services.AddHttpClient("GoogleAgenda", cliente =>
+            cliente.BaseAddress = new Uri("https://www.googleapis.com/calendar/v3/"));
+        builder.Services.AddSingleton<IGoogleAgendaService, GoogleAgendaService>();
+
         builder.Services.AddScoped<IAgendamentoRepository, AgendamentoRepository>();
         builder.Services.AddScoped<IAgendamentoService, AgendamentoService>();
 

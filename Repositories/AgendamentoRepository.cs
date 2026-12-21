@@ -24,16 +24,25 @@ public class AgendamentoRepository : IAgendamentoRepository
                 PacienteId = a.PacienteId,
                 DataHoraUtc = a.DataHora,
                 Status = a.Status,
+                Sincronizado = a.Sincronizado,
                 TemRegistro = a.Sessao != null
             });
     }
 
-    public Task<List<AgendamentoRespostaDTO>> Listar(int? pacienteId, bool pendentes)
+    public Task<List<AgendamentoRespostaDTO>> Listar(int? pacienteId, bool pendentes, DateOnly? mes)
     {
         var consulta = Consulta();
 
         if (pacienteId.HasValue)
             consulta = consulta.Where(a => a.PacienteId == pacienteId);
+
+        if (mes.HasValue)
+        {
+            var primeiroDia = new DateTime(mes.Value.Year, mes.Value.Month, 1);
+            var inicio = Agendamento.ParaUtc(primeiroDia);
+            var fim = Agendamento.ParaUtc(primeiroDia.AddMonths(1));
+            consulta = consulta.Where(a => a.DataHoraUtc >= inicio && a.DataHoraUtc < fim);
+        }
 
         if (pendentes)
             consulta = consulta.Where(a => !a.TemRegistro &&
@@ -62,6 +71,20 @@ public class AgendamentoRepository : IAgendamentoRepository
 
     public Task<bool> TemRegistro(int id) =>
         _context.Sessoes.AnyAsync(s => s.AgendamentoId == id);
+
+    public async Task<bool> PrepararEvento(int id)
+    {
+        // Persiste o ID antes da chamada externa, inclusive para agendamentos antigos.
+        var idEvento = Guid.NewGuid().ToString("N");
+        var criados = await _context.Agendamentos
+            .Where(a => a.Id == id && a.GoogleEventId == null && a.Status != StatusAgendamento.Cancelado)
+            .ExecuteUpdateAsync(s => s.SetProperty(a => a.GoogleEventId, idEvento));
+
+        // A gravação anterior e o ExecuteUpdate não devem mascarar a releitura com FOR UPDATE.
+        var local = _context.Agendamentos.Local.FindEntry(id);
+        if (local != null) local.State = EntityState.Detached;
+        return criados > 0;
+    }
 
     public Task Atualizar() => _context.SaveChangesAsync();
 

@@ -129,3 +129,9 @@
 /home/igors89/esp/csharp/minhaapi/obj/Debug/net10.0/agpsi_backend.pdb
 /home/igors89/esp/csharp/minhaapi/obj/Debug/net10.0/agpsi_backend.genruntimeconfig.cache
 /home/igors89/esp/csharp/minhaapi/obj/Debug/net10.0/ref/agpsi_backend.dll
+/home/igors89/esp/csharp/minhaapi/bin/Debug/net10.0/Google.Apis.dll
+/home/igors89/esp/csharp/minhaapi/bin/Debug/net10.0/Google.Apis.Auth.dll
+/home/igors89/esp/csharp/minhaapi/bin/Debug/net10.0/Google.Apis.Core.dll
+/home/igors89/esp/csharp/minhaapi/bin/Debug/net10.0/Newtonsoft.Json.dll
+/home/igors89/esp/csharp/minhaapi/bin/Debug/net10.0/System.Management.dll
+/home/igors89/esp/csharp/minhaapi/bin/Debug/net10.0/runtimes/win/lib/net7.0/System.Management.dll

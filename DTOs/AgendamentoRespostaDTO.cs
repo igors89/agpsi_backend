@@ -13,5 +13,6 @@ public class AgendamentoRespostaDTO
     public DateTimeOffset DataHora => Agendamento.ParaBahia(DataHoraUtc);
 
     public string Status { get; set; } = string.Empty;
+    public bool Sincronizado { get; set; }
     public bool TemRegistro { get; set; }
 }
