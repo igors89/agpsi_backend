@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "zI1kLi05bnY=",
+  "dgSpecHash": "BPnrBASLIvY=",
   "success": true,
-  "projectFilePath": "/home/igors89/esp/csharp/minhaapi/minhaapi.csproj",
+  "projectFilePath": "/home/igors89/esp/csharp/minhaapi/agpsi_backend.csproj",
   "expectedPackageFiles": [
     "/home/igors89/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
     "/home/igors89/.nuget/packages/microsoft.aspnetcore.authentication.jwtbearer/10.0.0/microsoft.aspnetcore.authentication.jwtbearer.10.0.0.nupkg.sha512",

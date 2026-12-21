@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace minhaapi.DTOs;
+namespace agpsi_backend.DTOs;
 
 public class SessaoDTO
 {

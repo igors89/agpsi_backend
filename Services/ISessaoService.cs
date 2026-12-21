@@ -1,6 +1,6 @@
-using minhaapi.DTOs;
+using agpsi_backend.DTOs;
 
-namespace minhaapi.Services;
+namespace agpsi_backend.Services;
 
 public interface ISessaoService
 {

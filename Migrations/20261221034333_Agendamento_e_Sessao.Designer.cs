@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using minhaapi.Data;
+using agpsi_backend.Data;
 
 #nullable disable
 
-namespace minhaapi.Migrations
+namespace agpsi_backend.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     [Migration("20261221034333_Agendamento_e_Sessao")]
@@ -25,7 +25,7 @@ namespace minhaapi.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("minhaapi.Models.Agendamento", b =>
+            modelBuilder.Entity("agpsi_backend.Models.Agendamento", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -56,7 +56,7 @@ namespace minhaapi.Migrations
                     b.ToTable("Agendamentos");
                 });
 
-            modelBuilder.Entity("minhaapi.Models.Avaliacao", b =>
+            modelBuilder.Entity("agpsi_backend.Models.Avaliacao", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -80,7 +80,7 @@ namespace minhaapi.Migrations
                     b.ToTable("Avaliacoes");
                 });
 
-            modelBuilder.Entity("minhaapi.Models.Paciente", b =>
+            modelBuilder.Entity("agpsi_backend.Models.Paciente", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -103,7 +103,7 @@ namespace minhaapi.Migrations
                     b.ToTable("Pacientes");
                 });
 
-            modelBuilder.Entity("minhaapi.Models.Sessao", b =>
+            modelBuilder.Entity("agpsi_backend.Models.Sessao", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -125,7 +125,7 @@ namespace minhaapi.Migrations
                     b.ToTable("Sessoes");
                 });
 
-            modelBuilder.Entity("minhaapi.Models.User", b =>
+            modelBuilder.Entity("agpsi_backend.Models.User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -150,9 +150,9 @@ namespace minhaapi.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("minhaapi.Models.Agendamento", b =>
+            modelBuilder.Entity("agpsi_backend.Models.Agendamento", b =>
                 {
-                    b.HasOne("minhaapi.Models.Paciente", "Paciente")
+                    b.HasOne("agpsi_backend.Models.Paciente", "Paciente")
                         .WithMany("Agendamentos")
                         .HasForeignKey("PacienteId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -161,9 +161,9 @@ namespace minhaapi.Migrations
                     b.Navigation("Paciente");
                 });
 
-            modelBuilder.Entity("minhaapi.Models.Sessao", b =>
+            modelBuilder.Entity("agpsi_backend.Models.Sessao", b =>
                 {
-                    b.HasOne("minhaapi.Models.Agendamento", "Agendamento")
+                    b.HasOne("agpsi_backend.Models.Agendamento", "Agendamento")
                         .WithMany()
                         .HasForeignKey("AgendamentoId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -172,7 +172,7 @@ namespace minhaapi.Migrations
                     b.Navigation("Agendamento");
                 });
 
-            modelBuilder.Entity("minhaapi.Models.Paciente", b =>
+            modelBuilder.Entity("agpsi_backend.Models.Paciente", b =>
                 {
                     b.Navigation("Agendamentos");
                 });

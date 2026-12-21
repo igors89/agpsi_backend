@@ -2734,9 +2734,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/igors89/esp/csharp/minhaapi/minhaapi.csproj",
-      "projectName": "minhaapi",
-      "projectPath": "/home/igors89/esp/csharp/minhaapi/minhaapi.csproj",
+      "projectUniqueName": "/home/igors89/esp/csharp/minhaapi/agpsi_backend.csproj",
+      "projectName": "agpsi_backend",
+      "projectPath": "/home/igors89/esp/csharp/minhaapi/agpsi_backend.csproj",
       "packagesPath": "/home/igors89/.nuget/packages/",
       "outputPath": "/home/igors89/esp/csharp/minhaapi/obj/",
       "projectStyle": "PackageReference",

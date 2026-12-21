@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
-using minhaapi.Models;
+using agpsi_backend.Models;
 
-namespace minhaapi.DTOs;
+namespace agpsi_backend.DTOs;
 
 public class AgendamentoDTO
 {

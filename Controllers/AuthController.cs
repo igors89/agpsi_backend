@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
-using minhaapi.DTOs;
-using minhaapi.Services;
+using agpsi_backend.DTOs;
+using agpsi_backend.Services;
 
-namespace minhaapi.Controllers;
+namespace agpsi_backend.Controllers;
 
 
 [Route("api/[controller]")]

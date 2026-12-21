@@ -1,6 +1,6 @@
-﻿using minhaapi.Models;
+﻿using agpsi_backend.Models;
 
-namespace minhaapi.Repositories;
+namespace agpsi_backend.Repositories;
 
 public interface IPacienteRepository
 {

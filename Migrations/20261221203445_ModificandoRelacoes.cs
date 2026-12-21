@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace minhaapi.Migrations
+namespace agpsi_backend.Migrations
 {
     /// <inheritdoc />
     public partial class ModificandoRelacoes : Migration

@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using minhaapi.Data;
-using minhaapi.DTOs;
-using minhaapi.Models;
+using agpsi_backend.Data;
+using agpsi_backend.DTOs;
+using agpsi_backend.Models;
 
-namespace minhaapi.Repositories;
+namespace agpsi_backend.Repositories;
 
 public class SessaoRepository : ISessaoRepository
 {

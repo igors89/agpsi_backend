@@ -1,7 +1,7 @@
-using minhaapi.DTOs;
-using minhaapi.Models;
+using agpsi_backend.DTOs;
+using agpsi_backend.Models;
 
-namespace minhaapi.Repositories;
+namespace agpsi_backend.Repositories;
 
 public interface ISessaoRepository
 {

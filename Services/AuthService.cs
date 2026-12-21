@@ -3,11 +3,11 @@ using System.Security.Claims;
 using System.Text;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
-using minhaapi.DTOs;
-using minhaapi.Models;
-using minhaapi.Repositories;
+using agpsi_backend.DTOs;
+using agpsi_backend.Models;
+using agpsi_backend.Repositories;
 
-namespace minhaapi.Services;
+namespace agpsi_backend.Services;
 
 public class AuthService : IAuthService
 {

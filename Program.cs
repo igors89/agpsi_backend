@@ -4,11 +4,11 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using minhaapi.Data;
-using minhaapi.Repositories;
-using minhaapi.Services;
+using agpsi_backend.Data;
+using agpsi_backend.Repositories;
+using agpsi_backend.Services;
 
-namespace minhaapi;
+namespace agpsi_backend;
 
 public class Program
 {

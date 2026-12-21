@@ -4,7 +4,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace minhaapi.Migrations
+namespace agpsi_backend.Migrations
 {
     /// <inheritdoc />
     public partial class Agendamento_e_Sessao : Migration

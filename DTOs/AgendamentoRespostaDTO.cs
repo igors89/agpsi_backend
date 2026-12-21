@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using minhaapi.Models;
+using agpsi_backend.Models;
 
-namespace minhaapi.DTOs;
+namespace agpsi_backend.DTOs;
 
 public class AgendamentoRespostaDTO
 {

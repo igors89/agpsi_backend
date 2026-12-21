@@ -1,4 +1,4 @@
-﻿namespace minhaapi.Models;
+﻿namespace agpsi_backend.Models;
 
 public class User
 {

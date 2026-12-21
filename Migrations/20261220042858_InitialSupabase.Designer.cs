@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using minhaapi.Data;
+using agpsi_backend.Data;
 
 #nullable disable
 
-namespace minhaapi.Migrations
+namespace agpsi_backend.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     [Migration("20261220042858_InitialSupabase")]
@@ -24,7 +24,7 @@ namespace minhaapi.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("minhaapi.Models.Avaliacao", b =>
+            modelBuilder.Entity("agpsi_backend.Models.Avaliacao", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -48,7 +48,7 @@ namespace minhaapi.Migrations
                     b.ToTable("Avaliacoes");
                 });
 
-            modelBuilder.Entity("minhaapi.Models.Paciente", b =>
+            modelBuilder.Entity("agpsi_backend.Models.Paciente", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -71,7 +71,7 @@ namespace minhaapi.Migrations
                     b.ToTable("Pacientes");
                 });
 
-            modelBuilder.Entity("minhaapi.Models.User", b =>
+            modelBuilder.Entity("agpsi_backend.Models.User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()

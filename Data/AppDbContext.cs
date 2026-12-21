@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using minhaapi.Models;
+using agpsi_backend.Models;
 
-namespace minhaapi.Data;
+namespace agpsi_backend.Data;
 
 public class AppDbContext : DbContext
 {
