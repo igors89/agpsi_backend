@@ -8,4 +8,5 @@ public interface ISessaoService
     Task<SessaoRespostaDTO> Buscar(int id);
     Task<int> Criar(SessaoDTO dto);
     Task Atualizar(int id, SessaoDTO dto);
+    Task Arquivar(int id);
 }

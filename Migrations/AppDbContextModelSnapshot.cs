@@ -114,6 +114,10 @@ namespace agpsi_backend.Migrations
                     b.Property<int>("AgendamentoId")
                         .HasColumnType("integer");
 
+                    b.Property<DateTime?>("ArquivadaEmUtc")
+                        .IsConcurrencyToken()
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("Registro")
                         .IsRequired()
                         .HasColumnType("text");

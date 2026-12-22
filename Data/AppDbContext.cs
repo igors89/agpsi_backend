@@ -29,6 +29,11 @@ public class AppDbContext : DbContext
             .HasForeignKey<Sessao>(s => s.AgendamentoId)
             .OnDelete(DeleteBehavior.Restrict);
 
+        // Uma edição em outra janela não pode sobrescrever uma ficha já arquivada.
+        modelBuilder.Entity<Sessao>()
+            .Property(s => s.ArquivadaEmUtc)
+            .IsConcurrencyToken();
+
         modelBuilder.Entity<Agendamento>()
             .ToTable(t => t.HasCheckConstraint("CK_Agendamentos_Status",
                 "\"Status\" IN ('agendado', 'realizado', 'cancelado')"));

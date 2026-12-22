@@ -25,7 +25,8 @@ public class AgendamentoRepository : IAgendamentoRepository
                 DataHoraUtc = a.DataHora,
                 Status = a.Status,
                 Sincronizado = a.Sincronizado,
-                TemRegistro = a.Sessao != null
+                TemRegistro = a.Sessao != null,
+                TemRegistroArquivado = a.Sessao != null && a.Sessao.ArquivadaEmUtc != null
             });
     }
 
@@ -69,6 +70,7 @@ public class AgendamentoRepository : IAgendamentoRepository
             .FromSql($"SELECT * FROM \"Agendamentos\" WHERE \"Id\" = {id} FOR UPDATE")
             .SingleOrDefaultAsync();
 
+    // A ficha arquivada continua ocupando o único registro permitido para o agendamento.
     public Task<bool> TemRegistro(int id) =>
         _context.Sessoes.AnyAsync(s => s.AgendamentoId == id);
 

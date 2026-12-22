@@ -37,7 +37,7 @@ public class SessaoService : ISessaoService
             ?? throw new KeyNotFoundException("Agendamento não encontrado.");
 
         if (await _agendamentos.TemRegistro(agendamento.Id))
-            throw new ConstraintException("Este agendamento já possui uma sessão registrada.");
+            throw new ConstraintException("Este agendamento já possui uma ficha. Mesmo arquivada, ela mantém o vínculo com o atendimento.");
 
         if (agendamento.Status == StatusAgendamento.Cancelado)
             throw new ConstraintException("O agendamento foi cancelado.");
@@ -67,6 +67,15 @@ public class SessaoService : ISessaoService
             throw new ConstraintException("Não é possível transferir a sessão para outro agendamento.");
 
         sessao.Registro = dto.Registro.Trim();
+        await _repository.Atualizar();
+    }
+
+    public async Task Arquivar(int id)
+    {
+        var sessao = await _repository.BuscarParaAlteracao(id)
+            ?? throw new KeyNotFoundException("Sessão não encontrada ou já arquivada.");
+
+        sessao.ArquivadaEmUtc = DateTime.UtcNow;
         await _repository.Atualizar();
     }
 }

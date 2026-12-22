@@ -14,9 +14,13 @@ public class SessaoRepository : ISessaoRepository
         _context = context;
     }
 
+    // O filtro vale para o histórico e as operações da ficha, sem ocultar o vínculo na agenda.
+    private IQueryable<Sessao> SessoesAtivas() =>
+        _context.Sessoes.Where(s => s.ArquivadaEmUtc == null);
+
     private IQueryable<SessaoRespostaDTO> Consulta()
     {
-        return _context.Sessoes.AsNoTracking()
+        return SessoesAtivas().AsNoTracking()
             .Select(s => new SessaoRespostaDTO
             {
                 Id = s.Id,
@@ -35,7 +39,7 @@ public class SessaoRepository : ISessaoRepository
         Consulta().SingleOrDefaultAsync(s => s.Id == id);
 
     public Task<Sessao?> BuscarParaAlteracao(int id) =>
-        _context.Sessoes.SingleOrDefaultAsync(s => s.Id == id);
+        SessoesAtivas().SingleOrDefaultAsync(s => s.Id == id);
 
     public async Task Adicionar(Sessao sessao)
     {
@@ -43,5 +47,15 @@ public class SessaoRepository : ISessaoRepository
         await _context.SaveChangesAsync();
     }
 
-    public Task Atualizar() => _context.SaveChangesAsync();
+    public async Task Atualizar()
+    {
+        try
+        {
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            throw new KeyNotFoundException("A ficha já foi arquivada ou não está mais disponível.");
+        }
+    }
 }

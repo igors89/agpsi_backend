@@ -63,6 +63,20 @@ public class SessaoController : ControllerBase
         }
     }
 
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        try
+        {
+            await _service.Arquivar(id);
+            return Ok(new { mensagem = "Ficha arquivada. O atendimento continua realizado e não aceita outro registro." });
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { mensagem = ex.Message });
+        }
+    }
+
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Put(int id, [FromBody] SessaoDTO dto)
     {

@@ -15,4 +15,5 @@ public class AgendamentoRespostaDTO
     public string Status { get; set; } = string.Empty;
     public bool Sincronizado { get; set; }
     public bool TemRegistro { get; set; }
+    public bool TemRegistroArquivado { get; set; }
 }
